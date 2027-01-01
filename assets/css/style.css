@@ -789,3 +789,57 @@ a {
 #checkout-empty[hidden] {
     display: none;
 }
+
+
+
+/* =========================
+   THANK YOU PAGE
+========================= */
+
+.thank-you-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 100px 7%;
+    text-align: center;
+}
+
+.thank-you-content h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(42px, 6vw, 64px);
+    letter-spacing: -2px;
+    margin: 15px 0 25px;
+}
+
+.thank-you-message {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto 35px;
+}
+
+.order-reference {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 25px;
+    margin: 0 auto 25px;
+    max-width: 400px;
+    background: var(--surface);
+}
+
+.order-reference span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.order-reference strong {
+    font-size: 17px;
+}
+
+.thank-you-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}

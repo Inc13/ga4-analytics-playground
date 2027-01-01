@@ -237,7 +237,6 @@ function initializeCartPage() {
 function initializeCheckoutPage() {
     const checkoutForm = document.querySelector("#checkout-form");
 
-    // This function only runs on the checkout page.
     if (!checkoutForm) return;
 
     const checkoutContent = document.querySelector("#checkout-content");
@@ -249,11 +248,11 @@ function initializeCheckoutPage() {
     const totalElement = document.querySelector("#checkout-total");
 
     const deliverySelect = document.querySelector("#delivery-method");
+    const submitButton = checkoutForm.querySelector('button[type="submit"]');
 
     function renderCheckout() {
         const cart = getCart();
 
-        // Handle an empty cart.
         if (cart.length === 0) {
             checkoutContent.hidden = true;
             checkoutEmpty.hidden = false;
@@ -263,18 +262,13 @@ function initializeCheckoutPage() {
         checkoutContent.hidden = false;
         checkoutEmpty.hidden = true;
 
-        // Calculate subtotal.
         const subtotal = cart.reduce((total, item) => {
             return total + item.price * item.quantity;
         }, 0);
 
-        // Calculate delivery cost.
         const delivery = deliverySelect.value === "pickup" ? 0 : 5;
-
-        // Calculate final total.
         const total = subtotal + delivery;
 
-        // Render cart items.
         checkoutItems.replaceChildren();
 
         cart.forEach(item => {
@@ -293,25 +287,107 @@ function initializeCheckoutPage() {
             checkoutItems.appendChild(row);
         });
 
-        // Update summary.
         subtotalElement.textContent = formatPrice(subtotal);
         deliveryElement.textContent = formatPrice(delivery);
         totalElement.textContent = formatPrice(total);
     }
 
-    // Recalculate when delivery method changes.
     deliverySelect.addEventListener("change", renderCheckout);
 
-    // Prevent form submission until checkout processing is implemented.
     checkoutForm.addEventListener("submit", event => {
-        event.preventDefault();
+    event.preventDefault();
+
+    //console.log("CHECKOUT SUBMIT HANDLER FIRED");
+
+    if (!checkoutForm.reportValidity()) return;
+
+        const cart = getCart();
+
+        if (cart.length === 0) {
+            renderCheckout();
+            return;
+        }
+
+        const subtotal = cart.reduce((sum, item) => {
+            return sum + item.price * item.quantity;
+        }, 0);
+
+        const shipping = deliverySelect.value === "pickup" ? 0 : 5;
+        const total = subtotal + shipping;
+
+        const transactionId = `NS-${Date.now()}`;
+
+        const order = {
+            transaction_id: transactionId,
+            currency: "EUR",
+            value: total,
+            shipping: shipping,
+            items: cart.map(item => ({
+                item_id: item.item_id,
+                item_name: item.item_name,
+                item_category: item.item_category,
+                price: item.price,
+                quantity: item.quantity
+            }))
+        };
+
+        // Save order for the thank-you page.
+        sessionStorage.setItem(
+            "nordicLastOrder",
+            JSON.stringify(order)
+        );
+
+        // GA4: purchase event.
+        window.dataLayer.push({ ecommerce: null });
+
+        window.dataLayer.push({
+            event: "purchase",
+            ecommerce: order
+        });
+
+        // Prevent accidental duplicate submissions.
+        submitButton.disabled = true;
+        submitButton.textContent = "Processing...";
+
+        // Clear cart and update the header counter.
+        saveCart([]);
+        updateCartCount();
+
+        // Give GTM time to process the purchase event.
+        setTimeout(() => {
+            window.location.href = "../thank-you/";
+        }, 500);
     });
 
     renderCheckout();
 }
+
+
+function initializeThankYouPage() {
+    const orderReference = document.querySelector("#order-reference");
+
+    if (!orderReference) return;
+
+    const savedOrder = sessionStorage.getItem("nordicLastOrder");
+
+    if (!savedOrder) {
+        orderReference.textContent = "No recent order";
+        return;
+    }
+
+    try {
+        const order = JSON.parse(savedOrder);
+        orderReference.textContent = order.transaction_id;
+    } catch (error) {
+        orderReference.textContent = "Unavailable";
+        console.error("Could not read saved order:", error);
+    }
+}
+
 
 // Initialize page features
 updateCartCount();
 initializeProductPage();
 initializeCartPage();
 initializeCheckoutPage();
+initializeThankYouPage();
