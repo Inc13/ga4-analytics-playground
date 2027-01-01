@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review your Nordic Store shopping cart.">
+    <title>Your Cart — Nordic Store</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../">NORDIC<span>STORE</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="../products/">Shop</a>
+            <a href="../contact/">About</a>
+        </nav>
+        <a class="cart-link" href="./">Cart <span id="cart-count">(0)</span></a>
+    </header>
+
+    <main class="cart-page">
+        <div class="cart-heading">
+            <p class="eyebrow">YOUR SELECTION</p>
+            <h1>Shopping cart</h1>
+        </div>
+
+        <div id="cart-content">
+            <div id="cart-items" class="cart-items"></div>
+
+            <aside class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="cart-subtotal">€0.00</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Calculated at checkout</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong id="cart-total">€0.00</strong>
+                </div>
+                <a class="button button-dark checkout-button" href="../checkout/">
+                    Proceed to checkout
+                </a>
+                <a class="continue-shopping" href="../products/">
+                    ← Continue shopping
+                </a>
+            </aside>
+        </div>
+
+        <div id="empty-cart" class="empty-cart" hidden>
+            <h2>Your cart is empty.</h2>
+            <p>Looks like you haven't added anything yet.</p>
+            <a class="button button-dark" href="../products/">Explore collection</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <a class="logo" href="../">NORDIC<span>STORE</span></a>
+        <p>© 2027 Nordic Store. Demo project for analytics learning.</p>
+    </footer>
+</body>
+</html>

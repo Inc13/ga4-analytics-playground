@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nordic Coffee Maker — minimal design, perfect mornings.">
+    <title>Nordic Coffee Maker — Nordic Store</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <script src="../../assets/js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../../">NORDIC<span>STORE</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="../../products/">Shop</a>
+            <a href="../../contact/">About</a>
+        </nav>
+        <a class="cart-link" href="../../cart/">Cart <span id="cart-count">(0)</span></a>
+    </header>
+
+    <main class="product-detail"
+        data-product-id="coffee-maker-001"
+        data-product-name="Nordic Coffee Maker"
+        data-product-category="Kitchen"
+        data-product-price="89.00">
+
+        <div class="product-detail-image product-image-one"></div>
+
+        <section class="product-detail-info">
+            <p class="eyebrow">NORDIC COLLECTION / KITCHEN</p>
+            <h1>Nordic Coffee Maker</h1>
+            <p class="detail-price">€89.00</p>
+
+            <p class="detail-description">
+                A timeless coffee maker designed for slow mornings
+                and everyday rituals. Minimal aesthetics meet
+                practical functionality.
+            </p>
+
+            <ul class="product-features">
+                <li>Minimal Scandinavian design</li>
+                <li>Premium materials</li>
+                <li>Designed for everyday use</li>
+            </ul>
+
+            <label for="quantity">Quantity</label>
+            <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                min="1"
+                max="10"
+                value="1">
+
+            <button class="button button-dark add-to-cart" id="add-to-cart">
+                Add to cart — €89.00
+            </button>
+
+            <p class="product-feedback" id="product-feedback" aria-live="polite"></p>
+
+            <a class="back-link" href="../../products/">← Back to collection</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="logo" href="../../">NORDIC<span>STORE</span></a>
+        <p>© 2027 Nordic Store. Demo project for analytics learning.</p>
+    </footer>
+</body>
+</html>
