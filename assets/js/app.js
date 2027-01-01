@@ -25,7 +25,7 @@ function updateCartCount() {
     const countElement = document.querySelector("#cart-count");
 
     if (countElement) {
-        countElement.textContent = `(${getCartCount()})`;
+        countElement.textContent = getCartCount();
     }
 }
 
@@ -234,7 +234,84 @@ function initializeCartPage() {
     renderCart();
 }
 
+function initializeCheckoutPage() {
+    const checkoutForm = document.querySelector("#checkout-form");
+
+    // This function only runs on the checkout page.
+    if (!checkoutForm) return;
+
+    const checkoutContent = document.querySelector("#checkout-content");
+    const checkoutEmpty = document.querySelector("#checkout-empty");
+    const checkoutItems = document.querySelector("#checkout-items");
+
+    const subtotalElement = document.querySelector("#checkout-subtotal");
+    const deliveryElement = document.querySelector("#checkout-delivery");
+    const totalElement = document.querySelector("#checkout-total");
+
+    const deliverySelect = document.querySelector("#delivery-method");
+
+    function renderCheckout() {
+        const cart = getCart();
+
+        // Handle an empty cart.
+        if (cart.length === 0) {
+            checkoutContent.hidden = true;
+            checkoutEmpty.hidden = false;
+            return;
+        }
+
+        checkoutContent.hidden = false;
+        checkoutEmpty.hidden = true;
+
+        // Calculate subtotal.
+        const subtotal = cart.reduce((total, item) => {
+            return total + item.price * item.quantity;
+        }, 0);
+
+        // Calculate delivery cost.
+        const delivery = deliverySelect.value === "pickup" ? 0 : 5;
+
+        // Calculate final total.
+        const total = subtotal + delivery;
+
+        // Render cart items.
+        checkoutItems.replaceChildren();
+
+        cart.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "checkout-item";
+
+            const name = document.createElement("span");
+            name.className = "checkout-item-name";
+            name.textContent = `${item.item_name} × ${item.quantity}`;
+
+            const price = document.createElement("span");
+            price.className = "checkout-item-price";
+            price.textContent = formatPrice(item.price * item.quantity);
+
+            row.append(name, price);
+            checkoutItems.appendChild(row);
+        });
+
+        // Update summary.
+        subtotalElement.textContent = formatPrice(subtotal);
+        deliveryElement.textContent = formatPrice(delivery);
+        totalElement.textContent = formatPrice(total);
+    }
+
+    // Recalculate when delivery method changes.
+    deliverySelect.addEventListener("change", renderCheckout);
+
+    // Prevent form submission until checkout processing is implemented.
+    checkoutForm.addEventListener("submit", event => {
+        event.preventDefault();
+    });
+
+    renderCheckout();
+}
+
 // Initialize page features
 updateCartCount();
 initializeProductPage();
 initializeCartPage();
+initializeCheckoutPage();

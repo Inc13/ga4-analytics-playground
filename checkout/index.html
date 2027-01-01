@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Nordic Store</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../">NORDIC<span>STORE</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="../products/">Shop</a>
+            <a href="../contact/">About</a>
+        </nav>
+        <a class="cart-link" href="../../cart/">Cart (<span id="cart-count">0</span>)</a>
+    </header>
+
+    <main class="checkout-page">
+        <div class="checkout-heading">
+            <p class="eyebrow">YOUR ORDER</p>
+            <h1>Checkout</h1>
+            <a class="back-link" href="../cart/">← Back to cart</a>
+        </div>
+
+        <div id="checkout-content" class="checkout-layout">
+            <form id="checkout-form" class="checkout-form">
+                <section class="checkout-section">
+                    <h2>Contact information</h2>
+
+                    <label for="customer-name">Full name</label>
+                    <input
+                        type="text"
+                        id="customer-name"
+                        name="customer-name"
+                        placeholder="John Doe"
+                        required
+                    >
+
+                    <label for="customer-email">Email address</label>
+                    <input
+                        type="email"
+                        id="customer-email"
+                        name="customer-email"
+                        placeholder="john@example.com"
+                        required
+                    >
+                </section>
+
+                <section class="checkout-section">
+                    <h2>Delivery</h2>
+
+                    <label for="delivery-address">Address</label>
+                    <input
+                        type="text"
+                        id="delivery-address"
+                        name="delivery-address"
+                        placeholder="Street and house number"
+                        required
+                    >
+
+                    <label for="delivery-city">City</label>
+                    <input
+                        type="text"
+                        id="delivery-city"
+                        name="delivery-city"
+                        placeholder="Odense"
+                        required
+                    >
+
+                    <label for="delivery-method">Delivery method</label>
+                    <select id="delivery-method" name="delivery-method" required>
+                        <option value="home_delivery">Home delivery — €5.00</option>
+                        <option value="pickup">Store pickup — Free</option>
+                    </select>
+                </section>
+
+                <button type="submit" class="checkout-button">
+                    Place test order
+                </button>
+
+                <p class="checkout-note">
+                    Demo checkout. No payment will be collected.
+                </p>
+            </form>
+
+            <aside class="checkout-summary">
+                <h2>Order summary</h2>
+
+                <div id="checkout-items"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="checkout-subtotal">€0.00</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span id="checkout-delivery">€5.00</span>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <strong>Total</strong>
+                    <strong id="checkout-total">€0.00</strong>
+                </div>
+            </aside>
+        </div>
+
+        <div id="checkout-empty" class="empty-cart" hidden>
+            <h2>Your cart is empty</h2>
+            <p>Add some products before proceeding to checkout.</p>
+            <a class="checkout-button" href="../products/">Browse products</a>
+        </div>
+    </main>
+</body>
+</html>
